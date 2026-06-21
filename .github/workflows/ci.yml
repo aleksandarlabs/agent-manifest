@@ -58,9 +58,3 @@ jobs:
             README.md
             research/*.md
             CONTRIBUTING.md
-          config: |
-            {
-              "MD013": false,
-              "MD033": false,
-              "MD041": false
-            }
