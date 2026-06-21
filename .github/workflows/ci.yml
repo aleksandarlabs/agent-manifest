@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          SKILL_FILE="skills/claude/SKILL.md"
+          if ! head -1 "$SKILL_FILE" | grep -q "^---$"; then
+            echo "❌ SKILL.md missing YAML frontmatter"
+            exit 1
+          fi
+          if ! grep -q "^name:" "$SKILL_FILE"; then
+            echo "❌ SKILL.md missing 'name' in frontmatter"
+            exit 1
+          fi
+          if ! grep -q "^description:" "$SKILL_FILE"; then
+            echo "❌ SKILL.md missing 'description' in frontmatter"
+            exit 1
+          fi
+          echo "✅ SKILL.md frontmatter valid"
+
+      - name: Check skill length
+        run: |
+          LINES=$(wc -l < skills/claude/SKILL.md)
+          echo "SKILL.md: $LINES lines"
+          if [ "$LINES" -gt 500 ]; then
+            echo "❌ SKILL.md exceeds 500 lines (progressive disclosure limit)"
+            exit 1
+          fi
+          echo "✅ SKILL.md within size limit"
+
+      - name: Validate examples have annotations
+        run: |
+          for f in examples/good/*.md examples/bad/*.md; do
+            if [ -f "$f" ]; then
+              if ! grep -qi "why\|because\|reason\|problem\|works\|fails" "$f"; then
+                echo "❌ Example $f lacks annotations explaining why lines help or hurt"
+                exit 1
+              fi
+              echo "✅ $f has annotations"
+            fi
+          done
+
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: |
+            README.md
+            research/*.md
+            CONTRIBUTING.md
+          config: |
+            {
+              "MD013": false,
+              "MD033": false,
+              "MD041": false
+            }

@@ -1,0 +1,43 @@
+name: Bug Report
+description: The skill generated a manifest that violates the 10-second rule
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only report issues where the skill produces output that includes information
+        the agent can discover on its own. Style preferences are not bugs.
+
+  - type: input
+    id: project-type
+    attributes:
+      label: Project type
+      description: What kind of project were you generating a manifest for?
+      placeholder: "e.g., Next.js monorepo, Python FastAPI, Go CLI"
+    validations:
+      required: true
+
+  - type: textarea
+    id: violating-lines
+    attributes:
+      label: Lines that violate the 10-second rule
+      description: Paste the specific manifest lines that include information the agent can discover from the code.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Why the agent can discover this
+      description: Explain how the agent would find this information in under 10 seconds (e.g., "this is listed in package.json scripts").
+    validations:
+      required: true
+
+  - type: input
+    id: agent
+    attributes:
+      label: Agent used
+      description: Which coding agent were you using?
+      placeholder: "e.g., Claude Code, GitHub Copilot, OpenAI Codex"
+    validations:
+      required: true
