@@ -1,6 +1,6 @@
 # agent-manifest
 
-Research-backed skill for generating agent context files that actually improve performance.
+A skill for generating agent context files where every line earns its place.
 
 [![CI](https://github.com/aleksandarlabs/agent-manifest/actions/workflows/ci.yml/badge.svg)](https://github.com/aleksandarlabs/agent-manifest/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -8,15 +8,22 @@ Research-backed skill for generating agent context files that actually improve p
 
 ## The problem
 
-Most `CLAUDE.md` and `AGENTS.md` files make agents worse, not better.
+Most `CLAUDE.md` and `AGENTS.md` files are mostly filler — content the agent would
+have found on its own.
 
-Two 2026 studies measured this directly. Well-written manifests reduce agent runtime
-by ~28% and token use by ~16% ([arXiv 2601.20404](https://arxiv.org/abs/2601.20404)).
-But LLM-generated context files — the kind most developers create by asking their agent
-to "write a CLAUDE.md for this project" — *reduce* task success rates by over 20%
+Two 2026 studies measured repository context files, and they disagree with each other.
+Repositories with an existing `AGENTS.md` showed ~28.6% lower median runtime and ~16.6%
+fewer output tokens, with comparable task completion — though that study did not
+evaluate manifest quality ([arXiv 2601.20404](https://arxiv.org/abs/2601.20404)).
+A second study found auto-generated context files reduced task success by ~3% and
+developer-written ones improved it by ~4%, with both raising inference cost by over 20%
 ([arXiv 2602.11988](https://arxiv.org/abs/2602.11988)).
 
-The difference is one rule:
+Neither paper tests the rule below — it comes from practice. What the research does
+support is narrower: context files are not free, and generic content is where the cost
+lands without a return.
+
+The rule:
 
 > **Only include what the agent cannot discover by reading the code in under 10 seconds.**
 
@@ -101,8 +108,8 @@ contains noise that's making your agent slower.
 
 ## Research
 
-The methodology is documented in [`research/RESEARCH.md`](research/RESEARCH.md) with
-full citations and measured impact by content type.
+The methodology is documented in [`research/RESEARCH.md`](research/RESEARCH.md), along
+with what the two cited papers do and do not establish.
 
 ## License
 

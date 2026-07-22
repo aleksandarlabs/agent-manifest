@@ -6,16 +6,16 @@ description: >
   create or improve a CLAUDE.md, AGENTS.md, or copilot-instructions.md file for any project.
   Also trigger when the user asks how to configure an AI coding agent for their repo, wants
   to make their agent faster or more accurate, or says things like "set up Claude Code for
-  my project" or "create an agent context file". This skill applies research-backed principles
+  my project" or "create an agent context file". This skill applies a practice-derived rule
   to avoid the common failure mode of generating generic, over-restrictive manifests that
-  hurt agent performance.
+  waste context.
 ---
 
 # Agent Manifest
 
-Generates CLAUDE.md, AGENTS.md, or copilot-instructions.md files that actually help agents
-work better — based on empirical research showing that generic LLM-generated manifests
-*reduce* task success rates while well-crafted ones cut runtime by ~28%.
+Generates CLAUDE.md, AGENTS.md, or copilot-instructions.md files using a rule drawn from
+practice: include only what an agent cannot discover by reading the code in under ten
+seconds. Everything else is noise that costs context without earning it back.
 
 ## Core principle
 
@@ -169,9 +169,22 @@ If the manifest fails more than 2 items, revise before presenting.
 
 ## Research context
 
-This skill applies findings from two 2026 arXiv papers:
-- **2601.20404**: AGENTS.md reduces agent runtime by ~28% and token use by ~16%
-- **2602.11988**: LLM-generated context files *reduce* task success rates by >20%
+Two 2026 arXiv papers measured repository context files. They disagree,
+and the disagreement is informative.
 
-The key difference: developer-written manifests with specific, actionable content help.
-Generic, auto-generated ones describing things the agent can already see hurt performance.
+- **2601.20404** (Lulla et al.): repositories with an existing AGENTS.md
+  showed ~28.6% lower median runtime and ~16.6% fewer output tokens, with
+  comparable task completion. The study did not evaluate manifest quality.
+- **2602.11988** (Gloaguen et al., ETH Zurich): auto-generated context
+  files reduced task success by ~3%; developer-written ones improved it by
+  ~4%. Both raised inference cost by over 20%. Value concentrated in
+  instructions covering non-standard practices.
+
+The two cost findings conflict because they count different things: one
+includes the tokens spent reading the file, the other measures what the
+agent saves after reading it.
+
+Neither paper tests the ten-second rule. The rule comes from practice, not
+from these results. What the papers do support is narrower and still
+useful: context files are not free, and generic content is where the cost
+lands without a return.

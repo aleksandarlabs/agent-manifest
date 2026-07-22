@@ -1,7 +1,7 @@
 # Contributing
 
 Thank you for your interest. This project has a narrow scope and a specific
-methodology backed by empirical research, so contributions are reviewed carefully.
+methodology, so contributions are reviewed carefully.
 
 ## Bug reports
 

@@ -72,7 +72,11 @@ Use the filters and checklist below to audit your existing `AGENTS.md`.
 - [ ] No redundant description of what the project does
 - [ ] Length is 50–150 lines
 
-### Research basis
+### Research context
 
-- arXiv 2601.20404: AGENTS.md reduces agent runtime by ~28% and token use by ~16%
-- arXiv 2602.11988: LLM-generated context files reduce task success rates by >20%
+Two 2026 arXiv papers measured repository context files, and they disagree:
+
+- arXiv 2601.20404: repositories with an existing AGENTS.md showed ~28.6% lower median runtime and ~16.6% fewer output tokens, with comparable task completion. The study did not evaluate manifest quality.
+- arXiv 2602.11988: auto-generated context files reduced task success by ~3%; developer-written ones improved it by ~4%. Both raised inference cost by over 20%.
+
+Neither paper tests the ten-second rule — it comes from practice. What the papers support is narrower: context files are not free, and generic content is where the cost lands without a return.

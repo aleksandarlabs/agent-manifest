@@ -1,12 +1,12 @@
 # Agent Manifest — Copilot Skill
 
-Generate high-quality agent manifest files by analyzing a project's actual structure and code, applying research-backed principles that avoid the common failure mode of generic, over-restrictive manifests.
+Generate high-quality agent manifest files by analyzing a project's actual structure and code, applying a practice-derived rule that avoids the common failure mode of generic, over-restrictive manifests.
 
 ## Core principle
 
 Only include what the agent cannot discover by reading the code in under 10 seconds.
 
-Generic LLM-generated manifests reduce task success rates by >20% (arXiv 2602.11988). Well-crafted ones cut runtime by ~28% (arXiv 2601.20404). The difference is specificity.
+The rule comes from practice, not from a study. Research on repository context files (arXiv 2601.20404, arXiv 2602.11988) supports something narrower: these files are not free, and generic content is where the cost lands without a return.
 
 ## When to use this skill
 

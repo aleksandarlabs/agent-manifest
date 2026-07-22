@@ -3,7 +3,7 @@
 This is a real-world pattern seen in thousands of repos. Every line marked with ❌ fails
 the 10-second rule — the agent can discover this information by reading the code.
 
-This type of manifest actively hurts agent performance (arXiv 2602.11988).
+This type of manifest is where context cost accumulates without a return (arXiv 2602.11988).
 
 ---
 
